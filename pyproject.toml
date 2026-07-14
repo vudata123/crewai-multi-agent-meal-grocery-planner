@@ -1,0 +1,39 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "crewai-multi-agent-meal-grocery-planner"
+version = "1.0.0"
+description = "A five-agent CrewAI workflow for recipe research, grocery organization, budget analysis, leftover management, and report compilation."
+readme = "README.md"
+requires-python = ">=3.10,<3.13"
+license = {text = "MIT"}
+authors = [{name = "Vv"}]
+dependencies = [
+  "crewai==0.141.0",
+  "crewai-tools==0.51.1",
+  "pydantic>=2.7,<3",
+  "python-dotenv>=1.0,<2",
+]
+
+[project.optional-dependencies]
+dev = [
+  "pytest>=8.0,<9",
+  "pyyaml>=6.0,<7",
+  "ruff>=0.6,<1",
+]
+
+[project.scripts]
+meal-grocery-planner = "structured_meal_planner.main:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/structured_meal_planner"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py310"

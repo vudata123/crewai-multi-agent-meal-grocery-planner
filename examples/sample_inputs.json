@@ -1,0 +1,7 @@
+{
+  "meal_name": "Chicken Stir Fry",
+  "servings": 4,
+  "budget": "$25",
+  "dietary_restrictions": ["no nuts", "low sodium"],
+  "cooking_skill": "beginner"
+}

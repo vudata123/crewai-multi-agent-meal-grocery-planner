@@ -1,0 +1,45 @@
+meal_planning_task:
+  description: >
+    Research the best {meal_name} recipe for {servings} people within a {budget} budget.
+    Respect these dietary restrictions: {dietary_restrictions}. Match the recipe to a
+    {cooking_skill} cook. Return a complete ingredient list with quantities and practical
+    cooking instructions.
+  expected_output: >
+    A structured meal plan containing the meal name, difficulty, servings, and researched ingredients.
+  output_file: output/meals.json
+
+shopping_task:
+  description: >
+    Convert the researched {meal_name} meal plan into a grocery list for {servings} people.
+    Group ingredients by store section, estimate quantities and prices, respect
+    {dietary_restrictions}, and stay within {budget}.
+  expected_output: >
+    A structured shopping plan grouped by store sections, including estimated prices and shopping tips.
+  output_file: output/shopping_list.json
+
+budget_task:
+  description: >
+    Analyze the shopping plan for {meal_name}, serving {servings}. Confirm whether the total
+    stays within {budget}. Respect {dietary_restrictions}. Give realistic money-saving tips and
+    substitute ingredients when needed.
+  expected_output: >
+    A clear budget analysis with estimated total, budget status, substitutions, and savings recommendations.
+  output_file: output/budget_analysis.md
+
+leftover_task:
+  description: >
+    Review the meal plan and shopping list for {meal_name}. Identify ingredients likely to remain
+    after serving {servings}, explain safe storage, and suggest at least two simple ways to reuse
+    leftovers while respecting {dietary_restrictions}.
+  expected_output: >
+    A leftover-management plan with likely surplus ingredients, storage guidance, and reuse ideas.
+  output_file: output/leftover_plan.md
+
+summary_task:
+  description: >
+    Compile all previous work into one user-friendly guide. Include the recipe and cooking steps,
+    organized grocery list, cost analysis, savings tips, and leftover-management ideas. Make the
+    budget status and dietary compliance easy to find.
+  expected_output: >
+    A polished complete meal and grocery planning guide in Markdown.
+  output_file: output/complete_meal_planning_guide.md
